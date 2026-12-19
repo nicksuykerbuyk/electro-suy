@@ -1,0 +1,65 @@
+---
+/** Dienstkaarten (zoals "Waarmee kan ik je helpen?" op de vorige site). */
+import { getCollection } from 'astro:content';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  title: string;
+  intro: string;
+  headingLevel?: 'h2' | 'h1';
+}
+const { title, intro } = Astro.props;
+const diensten = (await getCollection('diensten')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="section section--alt services">
+  <div class="container">
+    <div class="services__head">
+      <h2>{title}</h2>
+      <p>{intro}</p>
+    </div>
+    <ul class="services__grid">
+      {diensten.map((d) => (
+        <li class="service-card">
+          <span class="service-card__icon"><Icon name="house" size="1.5rem" /></span>
+          <h3><a href={`/diensten/${d.id}/`} class="service-card__link">{d.data.title}</a></h3>
+          <p>{d.data.kaart}</p>
+          <span class="service-card__more" aria-hidden="true">
+            Meer lezen
+            <span class="service-card__go"><Icon name="arrow-right" size="1rem" /></span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services__head {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--space-xxl);
+    align-items: start; margin-bottom: var(--space-xl);
+  }
+  @media (max-width: 760px) { .services__head { grid-template-columns: 1fr; } }
+  .services__grid { list-style: none; padding: 0; display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .service-card {
+    position: relative; display: flex; flex-direction: column; gap: var(--space-s);
+    background: var(--color-surface); border-radius: var(--radius-m); padding: var(--space-m);
+    box-shadow: var(--shadow-m); transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-l); }
+  .service-card__icon {
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-s);
+    background: var(--color-primary-light); color: var(--color-primary); margin-bottom: var(--space-xs);
+  }
+  .service-card h3 { font-size: var(--text-l); }
+  .service-card__link { color: var(--color-heading); text-decoration: none; }
+  /* Hele kaart klikbaar */
+  .service-card__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .service-card p { font-size: var(--text-s); flex: 1; }
+  .service-card__more {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: var(--space-s); margin-top: var(--space-xs); border-top: 1px solid var(--color-border);
+    color: var(--color-link);
+  }
+  .service-card__go { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: var(--radius-s); background: var(--color-accent); color: var(--color-accent-contrast); }
+</style>

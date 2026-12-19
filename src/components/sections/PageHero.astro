@@ -1,0 +1,50 @@
+---
+/** Banner bovenaan de binnenpagina's: titel en kruimelpad op een donkere foto (zoals de vorige site). */
+import Photo from '../ui/Photo.astro';
+
+interface Props {
+  title: string;
+  photo: string;
+  photoAlt: string;
+  crumbs?: { label: string; href?: string }[];
+}
+const { title, photo, photoAlt, crumbs = [] } = Astro.props;
+const trail = [{ label: 'Home', href: '/' }, ...crumbs, { label: title }];
+---
+
+<section class="page-hero">
+  <div class="container page-hero__box">
+    <Photo name={photo} alt={photoAlt} class="page-hero__bg" loading="eager" sizes="(max-width: 1300px) 100vw, 1240px" widths={[600, 900, 1240, 1800]} />
+    <div class="page-hero__content">
+      <h1>{title}</h1>
+      <nav aria-label="Kruimelpad">
+        <ol class="page-hero__crumbs">
+          {trail.map((c) => (
+            <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero { padding-top: var(--space-m); }
+  .page-hero__box {
+    position: relative; display: grid; place-items: center; text-align: center;
+    min-height: clamp(13rem, 10rem + 10vw, 17rem);
+    border-radius: var(--radius-l); overflow: hidden; isolation: isolate;
+    background: var(--color-heading);
+  }
+  .page-hero__box :global(.page-hero__bg),
+  .page-hero__box :global(.page-hero__bg img) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; min-height: 0;
+  }
+  .page-hero__box::after { content: ''; position: absolute; inset: 0; background: rgb(1 1 1 / 0.6); z-index: -1; }
+  .page-hero__content { padding: var(--space-l) var(--gutter); display: grid; gap: var(--space-s); }
+  .page-hero h1 { color: #fff; font-size: var(--text-xxl); }
+  .page-hero__crumbs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; color: #fff; }
+  .page-hero__crumbs li + li::before { content: '>'; margin-right: 0.5rem; }
+  .page-hero__crumbs a { color: #fff; text-decoration: none; }
+  .page-hero__crumbs a:hover { text-decoration: underline; color: #fff; }
+</style>

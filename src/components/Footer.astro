@@ -1,42 +1,60 @@
 ---
+import { existsSync } from 'node:fs';
 import { site } from '../site.config';
 
-const { contact, socials } = site;
 const year = new Date().getFullYear();
-const socialLinks = Object.entries(socials).filter(([, url]) => url);
-const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' };
+const hasLogo = existsSync('public/logo.svg');
+
+const columns = [
+  {
+    title: 'Electro Suy',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'Over mij', href: '/over-mij/' },
+      { label: 'Diensten', href: '/diensten/' },
+    ],
+  },
+  {
+    title: 'Diensten',
+    links: [
+      { label: 'Elektriciteit', href: '/diensten/elektriciteitswerken/' },
+      { label: 'Domotica', href: '/diensten/niko-home-control/' },
+      { label: 'Wifi', href: '/diensten/wi-fi/' },
+    ],
+  },
+  {
+    title: 'Informatie',
+    links: [
+      { label: 'Privacy', href: '/privacy/' },
+      { label: 'Cookies', href: '/privacy/#cookies' },
+      { label: 'Contact', href: '/contact/' },
+    ],
+  },
+];
 ---
 
 <footer class="site-footer">
   <div class="container site-footer__grid">
-    <div class="stack" style="--stack-space: var(--space-xs)">
-      <p class="site-footer__name">{site.name}</p>
-      {contact.address.street && (
-        <p>
-          {contact.address.street}<br />
-          {contact.address.postalCode} {contact.address.city}
-        </p>
-      )}
-      {contact.vat && <p>Btw: {contact.vat}</p>}
+    <div class="site-footer__about">
+      <a href="/" class="site-footer__logo" aria-label={`${site.name} – naar de homepage`}>
+        {hasLogo ? <img src="/logo.svg" alt="" width="120" height="61" loading="lazy" /> : <span>{site.name}</span>}
+      </a>
+      <p>Electro Suy is uw vakman in Essen voor elektriciteit, domotica en Wifi. Neem contact op met Danny voor een offerte op maat.</p>
     </div>
 
-    <div class="stack" style="--stack-space: var(--space-xs)">
-      {contact.phone && <p><a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a></p>}
-      {contact.email && <p><a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
-      {socialLinks.length > 0 && (
-        <ul class="site-footer__socials">
-          {socialLinks.map(([name, url]) => (
-            <li><a href={url} target="_blank" rel="noopener">{labels[name] ?? name}</a></li>
-          ))}
+    {columns.map((col) => (
+      <nav class="site-footer__col" aria-label={col.title}>
+        <p class="site-footer__title">{col.title}</p>
+        <ul>
+          {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         </ul>
-      )}
-    </div>
+      </nav>
+    ))}
   </div>
 
   <div class="container site-footer__bottom">
-    <p>© {year} {site.name}</p>
+    <p>Copyright © {year} {site.name}</p>
     <ul>
-      <li><a href="/privacy">Privacyverklaring</a></li>
       {site.analytics.ga4Id && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
       <li>Website door <a href="https://billiebranding.be" target="_blank" rel="noopener">Billie Branding</a></li>
     </ul>
@@ -44,16 +62,32 @@ const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Insta
 </footer>
 
 <style>
-  .site-footer { background: var(--color-primary); color: var(--color-primary-contrast); padding-top: var(--space-xl); font-size: var(--text-s); }
+  .site-footer { background: var(--color-bg-cream); color: var(--color-text); padding-top: var(--space-xxl); }
   .site-footer a, .site-footer button { color: inherit; }
-  .site-footer__grid { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .site-footer__name { font-weight: 700; font-size: var(--text-m); }
-  .site-footer__socials { display: flex; gap: var(--space-s); list-style: none; padding: 0; }
+  .site-footer__grid {
+    display: grid; gap: var(--space-xl);
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .site-footer__about { display: grid; gap: var(--space-s); max-width: 24rem; }
+  .site-footer__logo { display: block; width: fit-content; text-decoration: none; font-weight: 700; font-size: var(--text-l); color: var(--color-heading); }
+  .site-footer__logo img { width: 7.5rem; height: auto; }
+  .site-footer__title { font-weight: 600; font-size: var(--text-l); color: var(--color-heading); margin-bottom: var(--space-s); }
+  .site-footer__col ul { list-style: none; padding: 0; display: grid; gap: var(--space-xs); }
+  .site-footer__col a { text-decoration: none; }
+  .site-footer__col a:hover { color: var(--color-primary); text-decoration: underline; }
   .site-footer__bottom {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s);
     margin-top: var(--space-xl); padding-block: var(--space-m);
-    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    font-size: var(--text-s);
   }
   .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: var(--space-m); list-style: none; padding: 0; }
   .site-footer__bottom button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
+  @media (max-width: 900px) {
+    .site-footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .site-footer__about { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l); }
+  }
 </style>

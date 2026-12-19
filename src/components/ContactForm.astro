@@ -9,9 +9,23 @@ interface Props {
   /** Onderwerp dat in de mail komt, handig als er meerdere formulieren zijn */
   subject?: string;
   showPhone?: boolean;
+  /** Keuzelijst "Dienst" (leeg = geen keuzelijst) */
+  services?: string[];
+  serviceRequired?: boolean;
+  /** Vooraf gekozen dienst (bv. op een dienstpagina) */
+  serviceSelected?: string;
+  /** Knoptekst */
+  submitLabel?: string;
 }
 
-const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.props;
+const {
+  subject = 'Nieuwe aanvraag via de website',
+  showPhone = true,
+  services = [],
+  serviceRequired = false,
+  serviceSelected,
+  submitLabel = 'Verstuur',
+} = Astro.props;
 ---
 
 <form class="contact-form" method="post" action="/api/contact" novalidate>
@@ -41,6 +55,16 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
     </label>
   )}
 
+  {services.length > 0 && (
+    <label>
+      <span>Dienst{serviceRequired && ' *'}</span>
+      <select name="service" required={serviceRequired}>
+        <option value="" selected={!serviceSelected}>Kies een dienst</option>
+        {services.map((s) => <option selected={s === serviceSelected}>{s}</option>)}
+      </select>
+    </label>
+  )}
+
   <label>
     <span>Bericht *</span>
     <textarea name="message" rows="6" required maxlength="5000"></textarea>
@@ -53,7 +77,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
 
   <div class="cf-turnstile" data-sitekey={site.form.turnstileSiteKey} data-language="nl"></div>
 
-  <button type="submit" class="btn btn--primary">Verstuur</button>
+  <button type="submit" class="btn btn--primary">{submitLabel}</button>
   <p class="contact-form__status" role="status" aria-live="polite"></p>
 </form>
 
@@ -91,10 +115,10 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
           page_path: location.pathname,
         });
         form.reset();
-        status.textContent = 'Bedankt! We nemen zo snel mogelijk contact met je op.';
+        status.textContent = 'Bedankt voor je bericht! Ik neem snel contact met je op.';
         status.classList.add('is-success');
       } catch (err) {
-        status.textContent = (err as Error).message + ' Probeer het opnieuw of mail ons rechtstreeks.';
+        status.textContent = (err as Error).message + ' Probeer het opnieuw, of bel of mail me rechtstreeks.';
         status.classList.add('is-error');
       } finally {
         button.disabled = false;
@@ -109,17 +133,17 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
   .contact-form { display: grid; gap: var(--space-m); }
   .contact-form__row { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .contact-form label { display: grid; gap: var(--space-xs); font-weight: 500; }
-  .contact-form input:not([type='checkbox']), .contact-form textarea {
+  .contact-form input:not([type='checkbox']), .contact-form textarea, .contact-form select {
     width: 100%;
     padding: 0.75em 1em;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-m);
-    background: var(--color-bg);
+    background: var(--color-surface);
     font-weight: 400;
   }
-  .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: transparent; }
+  .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { outline: 2px solid var(--color-primary); outline-offset: 0; border-color: transparent; }
   .contact-form__check { grid-template-columns: auto 1fr; align-items: start; font-weight: 400 !important; font-size: var(--text-s); }
-  .contact-form__check input { margin-top: 0.3em; width: 1.1em; height: 1.1em; accent-color: var(--color-accent); }
+  .contact-form__check input { margin-top: 0.3em; width: 1.1em; height: 1.1em; accent-color: var(--color-primary); }
   .contact-form button { justify-self: start; }
   .contact-form button:disabled { opacity: 0.6; cursor: wait; }
   .contact-form__status:empty { display: none; }

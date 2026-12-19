@@ -1,61 +1,68 @@
 /*
- * Huisstijl per klant.
- * Dit is het enige stijlbestand dat je per klant écht moet aanpassen
- * (vergelijkbaar met de ACSS-instellingen in de blueprint).
- *
- * Lettertypes kies je in astro.config.mjs (fonts). Astro host ze zelf,
- * de cssVariable die je daar opgeeft gebruik je hieronder.
+ * Huisstijl Electro Suy, overgenomen van de vorige site (Bricks-variabelen):
+ * rood #ac1522 (primary), geel #ffc105 (secondary), Outfit.
+ * De vorige site rekende met html { font-size: 62.5% }; hier staat alles in gewone rem (16px).
  */
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  --color-primary: #ac1522;
+  --color-primary-dark: #670d14;
+  --color-primary-light: #f3dcde;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
-  --color-accent-contrast: #ffffff;
-  --color-text: #1b1b1b;
+  --color-accent: #ffc105;
+  --color-accent-light: #fff6da;
+  --color-accent-contrast: #010101;
+  --color-link: #e01059;
+  --color-text: #262626;
+  --color-heading: #010101;
   --color-text-muted: #5c5c5c;
-  --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-bg: #fcfcfc;
+  --color-surface: #ffffff;
+  /* Roze sectieachtergrond (primary ultra light) en crème (secondary ultra light) */
+  --color-bg-alt: #fbf3f4;
+  --color-bg-cream: #fffcf3;
+  --color-border: #dedede;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
-  /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
   --font-heading: var(--font-body);
-  --font-weight-heading: 700;
+  --font-weight-heading: 600;
   --line-height-body: 1.6;
   --line-height-heading: 1.15;
 
-  /* Typografische schaal (vloeiend tussen mobiel en desktop) */
-  --text-s: clamp(0.875rem, 0.85rem + 0.1vw, 0.938rem);
-  --text-m: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --text-l: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
-  --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  --text-xxl: clamp(2rem, 1.6rem + 1.8vw, 3rem);
-  --text-hero: clamp(2.5rem, 1.8rem + 3.2vw, 4.25rem);
+  /* Typografische schaal (vloeiend tussen 360px en ± 1440px, zoals de vorige site) */
+  --text-s: clamp(0.875rem, 0.86rem + 0.06vw, 0.95rem);
+  --text-m: clamp(1rem, 0.99rem + 0.06vw, 1.05rem);
+  --text-l: clamp(1.25rem, 1.2rem + 0.25vw, 1.5rem);
+  --text-xl: clamp(1.625rem, 1.5rem + 0.85vw, 2.5rem);
+  --text-xxl: clamp(2rem, 1.6rem + 1.4vw, 3.375rem);
+  --text-hero: clamp(2.5rem, 2.05rem + 2vw, 4.5rem);
 
   /* Spacing (vloeiend) */
-  --space-xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);
-  --space-s: clamp(0.75rem, 0.7rem + 0.25vw, 1rem);
-  --space-m: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
-  --space-l: clamp(2rem, 1.7rem + 1.2vw, 3rem);
-  --space-xl: clamp(3rem, 2.4rem + 2.4vw, 5rem);
-  --space-section: clamp(4rem, 3rem + 4vw, 7.5rem);
+  --space-xs: clamp(0.625rem, 0.6rem + 0.1vw, 0.75rem);
+  --space-s: clamp(0.875rem, 0.85rem + 0.1vw, 1rem);
+  --space-m: clamp(1.125rem, 1.05rem + 0.35vw, 1.5rem);
+  --space-l: clamp(1.75rem, 1.7rem + 0.25vw, 2rem);
+  --space-xl: clamp(2.625rem, 2.5rem + 0.4vw, 3rem);
+  --space-xxl: clamp(3.625rem, 3.5rem + 0.4vw, 4rem);
+  --space-section: clamp(4.5rem, 3.9rem + 2.4vw, 6.25rem);
 
   /* Vorm */
-  --radius-s: 4px;
-  --radius-m: 8px;
-  --radius-l: 16px;
-  --radius-button: var(--radius-m);
-  --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
-  --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --radius-xl: 22px;
+  --radius-button: 10px;
+  --shadow-s: 0 1px 3px rgb(0 0 0 / 0.06);
+  --shadow-m: 0 6px 24px rgb(0 0 0 / 0.07);
+  --shadow-l: 0 16px 48px rgb(0 0 0 / 0.12);
 
   /* Layout */
-  --container-width: 1200px;
+  --container-width: 1240px;
   --container-narrow: 760px;
-  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --gutter: clamp(1rem, 0.6rem + 2.2vw, 3rem);
+  --header-height: 88px;
 }

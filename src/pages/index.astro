@@ -1,20 +1,206 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import Photo from '../components/ui/Photo.astro';
+import Icon from '../components/ui/Icon.astro';
+import ServiceGrid from '../components/sections/ServiceGrid.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import Counter from '../components/ui/Counter.astro';
+
+const merken = [
+  { file: 'logo-niko.svg', name: 'Niko' },
+  { file: 'logo-integratech.svg', name: 'Integratech' },
+  { file: 'logo-slv.svg', name: 'SLV' },
+  { file: 'logo-tp-link.svg', name: 'TP-Link' },
+  { file: 'philips-2.svg', name: 'Philips' },
+  { file: 'logo-abb.svg', name: 'ABB' },
+];
+
+const reviews = [
+  {
+    name: 'Patrick Backx',
+    place: 'Essen',
+    text: [
+      'In onze woning van 1980 is in de loop der jaren heel wat aan de elektriciteitsinstallatie veranderd. Ik deed alles zelf, het was maar wachten op problemen.',
+      'Toen we te maken kregen met een uitspringende differentieelautomaat waren we wel genoodzaakt er een echte vakman bij te halen. Danny aanvaardde de uitdaging. Het uitmesten van onze Augiasstal klaarde hij op een week. De verplichte keuring was een formaliteit.',
+    ],
+  },
+  {
+    name: 'Bruno Vang',
+    place: 'Essen',
+    text: [
+      'Als je iemand zoekt die zijn afspraken nakomt en dan ook nog prima werk afleverd dan ben je bij Den Danny op het juiste adres. Heeft voor mij bij verscheidene projecten de electriteitswerken uitgevoerd en telkens tot in de puntjes afgewerkt. Geen uitdaging gaat hij uit de weg. Een vakman.',
+    ],
+  },
+];
 ---
 
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+<BaseLayout
+  title="Uw vakman voor elektriciteit en domotica in Essen"
+  description="Electro Suy is uw vakman in Essen voor elektriciteit, domotica en wifi. Danny Suykerbuyk: van renovatie tot nieuwbouw. Neem contact op voor een offerte."
+  noindex
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="hero__eyebrow">Professionele elektriciteitswerken</p>
+        <h1>Electro Suy: Uw vakman voor elektriciteit en domotica</h1>
+        <p>
+          Welkom bij Electro Suy. Ik ben Danny Suykerbuyk, en al jaren kun je op mij rekenen voor elektriciteitswerken. Mijn
+          specialisatie ligt bij domotica, wifi en vervangen van zekeringkasten, maar je kan bij mij ook terecht voor
+          allerhande elektriciteitswerken. Van renovatie tot nieuwbouw.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="/contact/">Neem contact op</a>
+          <a class="btn btn--secondary" href="/diensten/">Bekijk diensten</a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__col">
+          <div class="hero__photo">
+            <Photo name="Electro-Suy.jpeg" alt="Terras met hanglampen, verlichting door Electro Suy" loading="eager" sizes="(max-width: 760px) 50vw, 300px" widths={[300, 450, 600]} />
+          </div>
+          <div class="hero__card">
+            <p class="hero__card-title">Tevreden klanten</p>
+            <p class="hero__card-number">100<span>+</span></p>
+          </div>
+        </div>
+        <div class="hero__col">
+          <div class="hero__card">
+            <span class="hero__card-icon"><Icon name="plug" size="1.6rem" /></span>
+            <p class="hero__card-title">Een échte vakman</p>
+          </div>
+          <div class="hero__photo">
+            <Photo name="Electro-Suy-Nieuwe-installatie-Kalmthout-aaa-4.jpeg" alt="Nieuwe elektriciteitskast, geplaatst door Electro Suy in Kalmthout" loading="eager" sizes="(max-width: 760px) 50vw, 300px" widths={[300, 450, 600]} />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container brands">
+      <p class="brands__title">Ik werk graag met kwaliteitsvolle merken</p>
+      <ul class="brands__list">
+        {merken.map((m) => (
+          <li><img src={`/merken/${m.file}`} alt={m.name} width="120" height="40" loading="lazy" /></li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <ContactBlock />
+  <ServiceGrid
+    title="Waarmee kan ik je helpen?"
+    intro="Ga je een verbouwing doen, of begin je aan een volledige nieuwbouw? Je kan bij mij terecht voor kleine en grote werken. Ook voor advies met betrekking tot verlichting ben je bij mij aan het juiste adres."
+  />
+
+  <!-- Over -->
+  <section class="section about">
+    <div class="container about__grid">
+      <div class="about__media">
+        <div class="about__photo">
+          <Photo name="Blankenberge.jpeg" alt="De bestelwagen van Electro Suy aan het werk in Blankenberge" sizes="(max-width: 860px) 100vw, 560px" widths={[400, 700, 1100]} />
+        </div>
+        <div class="about__points">
+          <div class="about__counters">
+            <div><Counter to={100} suffix="+" /><p>Tevreden klanten</p></div>
+            <div><Counter to={30} suffix="+" /><p>Jaren ervaring :-)</p></div>
+          </div>
+          <div class="about__point">
+            <p class="about__point-title">Ik heb van mijn hobby mijn beroep gemaakt</p>
+            <p>Dat kan niet iedereen zeggen.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about__text">
+        <h2>Over Electro Suy</h2>
+        <p>Ik ben Danny Suykerbuyk, en heb van mijn hobby mijn beroep gemaakt.</p>
+        <p>Door de jaren heen heb ik me gespecialiseerd in wat ik leuk vind. Nog altijd ga ik elke keer met plezier werken.</p>
+        <a class="btn btn--primary" href="/over-mij/">Meer lezen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews">
+    <div class="container">
+      <h2 class="reviews__title">Lees wat tevreden klanten van Electro Suy vinden</h2>
+      <ul class="reviews__grid">
+        {reviews.map((r) => (
+          <li class="review">
+            <div class="review__who">
+              <p class="review__name">{r.name}</p>
+              <p class="review__place">{r.place}</p>
+            </div>
+            <blockquote>{r.text.map((t) => <p>{t}</p>)}</blockquote>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ContactSection
+    title="Neem contact op"
+    intro="Heb je vragen, wil je graag eens afspreken of een vrijblijvende offerte laten opmaken? Bel me op of stuur een berichtje via het formulier."
+    photo="Electro-Suy-Verlichting-Elektriciteit-vakman-Essen-2.jpeg"
+    photoAlt="Verlichting geplaatst door Electro Suy, vakman in Essen"
+  />
 </BaseLayout>
+
+<style>
+  .hero { background: var(--color-bg-alt); padding-block: var(--space-xxl) var(--space-xl); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); align-items: center; }
+  @media (max-width: 960px) { .hero__grid { grid-template-columns: 1fr; } }
+  .hero__text { display: grid; gap: var(--space-m); }
+  .hero__eyebrow { font-size: var(--text-l); color: var(--color-heading); margin-bottom: calc(var(--space-m) * -0.5); order: -1; }
+  .hero h1 { font-size: var(--text-hero); line-height: 1.08; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-xs); }
+
+  .hero__visual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m); }
+  .hero__col { display: grid; gap: var(--space-m); align-content: start; }
+  .hero__photo { border-radius: var(--radius-m); overflow: hidden; aspect-ratio: 3 / 4; }
+  .hero__photo :global(img), .hero__photo :global(picture), .hero__photo :global(.photo-placeholder) { width: 100%; height: 100%; object-fit: cover; }
+  .hero__card {
+    background: var(--color-surface); border-radius: var(--radius-m); padding: var(--space-m);
+    display: grid; justify-items: center; gap: var(--space-s); text-align: center;
+  }
+  .hero__card-title { font-size: var(--text-l); font-weight: 600; color: var(--color-heading); line-height: 1.2; }
+  .hero__card-number { font-size: var(--text-l); font-weight: 600; color: var(--color-heading); justify-self: end; }
+  .hero__card-number span { color: var(--color-primary); }
+  .hero__card-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-primary); color: #fff; }
+
+  .brands { margin-top: var(--space-xxl); text-align: center; }
+  .brands__title { font-size: var(--text-l); font-weight: 600; color: var(--color-heading); margin-bottom: var(--space-l); }
+  .brands__list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-l) var(--space-xl); }
+  .brands__list img { height: clamp(1.75rem, 1.4rem + 1vw, 2.5rem); width: auto; opacity: 0.55; filter: grayscale(1); transition: opacity 0.3s; }
+  .brands__list img:hover { opacity: 0.9; }
+  @media (max-width: 600px) { .brands__list { justify-content: center; } }
+
+  .about__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-xxl); align-items: center; }
+  @media (max-width: 860px) { .about__grid { grid-template-columns: 1fr; gap: var(--space-xl); } }
+  .about__media { position: relative; padding-bottom: var(--space-xxl); }
+  .about__photo { border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 4 / 3.4; width: 88%; }
+  .about__photo :global(img), .about__photo :global(picture), .about__photo :global(.photo-placeholder) { width: 100%; height: 100%; object-fit: cover; }
+  .about__points {
+    position: absolute; right: 0; bottom: 0; width: min(100%, 34rem);
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-m);
+    background: var(--color-surface); border-radius: var(--radius-l); padding: var(--space-m) var(--space-l); box-shadow: var(--shadow-l);
+  }
+  .about__counters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m); }
+  .about__counters p { font-size: var(--text-s); }
+  .about__point-title { font-size: var(--text-l); font-weight: 600; color: var(--color-heading); line-height: 1.25; margin-bottom: var(--space-xs); }
+  .about__point p:not(.about__point-title) { font-size: var(--text-s); }
+  @media (max-width: 560px) {
+    .about__media { padding-bottom: 0; }
+    .about__photo { width: 100%; }
+    .about__points { position: relative; margin-top: calc(var(--space-xl) * -1); grid-template-columns: 1fr; width: calc(100% - 2 * var(--space-s)); margin-inline: auto; padding: var(--space-m); }
+  }
+  .about__text { display: grid; gap: var(--space-m); justify-items: start; }
+  .about__text .btn { margin-top: var(--space-xs); }
+
+  .reviews__title { text-align: center; max-width: 36rem; margin: 0 auto var(--space-xl); }
+  .reviews__grid { list-style: none; padding: 0; display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); max-width: 56rem; margin-inline: auto; }
+  .review { background: var(--color-accent-light); border-radius: var(--radius-m); padding: var(--space-m) var(--space-l) var(--space-l); display: grid; gap: var(--space-m); align-content: start; }
+  .review__name { font-weight: 600; color: var(--color-heading); }
+  .review__place { font-size: var(--text-s); color: var(--color-text-muted); }
+  .review blockquote { display: grid; gap: 0.5em; }
+</style>

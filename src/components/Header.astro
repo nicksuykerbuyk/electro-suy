@@ -1,14 +1,18 @@
 ---
+import { existsSync } from 'node:fs';
 import { site } from '../site.config';
+import Icon from './ui/Icon.astro';
 
 const current = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
+// Logo van de vorige site; zolang het bestand er niet is, staat de naam er in tekst.
+const hasLogo = existsSync('public/logo.svg');
 ---
 
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label={`${site.name} – naar de homepage`}>
-      <!-- Vervang door het logo van de klant: <img src="/logo.svg" alt="" width="160" height="40" /> -->
-      <span>{site.name}</span>
+      {hasLogo ? <img src="/logo.svg" alt="" width="150" height="76" /> : <span>{site.name}</span>}
     </a>
 
     <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
@@ -17,14 +21,26 @@ const current = Astro.url.pathname;
     </button>
 
     <nav id="site-nav" class="site-nav" aria-label="Hoofdmenu">
-      <ul>
+      <ul class="site-nav__list">
         {site.nav.map((item) => (
-          <li>
-            <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>
+          <li class:list={[item.children && 'has-sub']}>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+            {item.children && (
+              <>
+                <button class="site-nav__subtoggle" type="button" aria-expanded="false" aria-label={`Submenu ${item.label}`}>
+                  <Icon name="chevron-down" size="1.1em" />
+                </button>
+                <ul class="site-nav__sub">
+                  {item.children.map((c) => (
+                    <li><a href={c.href} aria-current={current === c.href ? 'page' : undefined}>{c.label}</a></li>
+                  ))}
+                </ul>
+              </>
+            )}
           </li>
         ))}
       </ul>
-      {site.headerCta && <a class="btn btn--primary" href={site.headerCta.href}>{site.headerCta.label}</a>}
+      {site.headerCta && <a class="btn btn--primary site-header__cta" href={site.headerCta.href}>{site.headerCta.label}</a>}
     </nav>
   </div>
 </header>
@@ -32,15 +48,31 @@ const current = Astro.url.pathname;
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.site-header__toggle');
   const nav = document.getElementById('site-nav');
+  const close = () => {
+    toggle?.setAttribute('aria-expanded', 'false');
+    nav?.classList.remove('is-open');
+  };
   toggle?.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!open));
     nav?.classList.toggle('is-open', !open);
   });
-  nav?.querySelectorAll('a').forEach((a) =>
-    a.addEventListener('click', () => {
-      toggle?.setAttribute('aria-expanded', 'false');
-      nav.classList.remove('is-open');
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      close();
+      nav?.querySelectorAll('.has-sub.is-open').forEach((li) => {
+        li.classList.remove('is-open');
+        li.querySelector('.site-nav__subtoggle')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+  nav?.querySelectorAll<HTMLButtonElement>('.site-nav__subtoggle').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const li = btn.closest('li');
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      li?.classList.toggle('is-open', !open);
     }),
   );
 </script>
@@ -48,20 +80,45 @@ const current = Astro.url.pathname;
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: var(--color-bg);
+    background: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
   }
   .site-header__inner {
     display: flex; align-items: center; justify-content: space-between; gap: var(--space-m);
     min-height: var(--header-height);
   }
-  .site-header__logo { font-weight: 700; font-size: var(--text-l); text-decoration: none; color: var(--color-text); }
-  .site-nav { display: flex; align-items: center; gap: var(--space-m); }
-  .site-nav ul { display: flex; gap: var(--space-m); list-style: none; padding: 0; }
-  .site-nav ul a { color: var(--color-text); text-decoration: none; font-weight: 500; }
-  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-accent); }
+  .site-header__logo { display: block; text-decoration: none; color: var(--color-heading); font-weight: 700; font-size: var(--text-l); }
+  .site-header__logo img { width: clamp(6.25rem, 5.5rem + 3vw, 9.375rem); height: auto; }
 
-  .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
+  .site-nav { display: flex; align-items: center; gap: var(--space-xl); }
+  .site-nav__list { display: flex; align-items: center; gap: var(--space-l); list-style: none; padding: 0; }
+  .site-nav__list > li { position: relative; display: flex; align-items: center; gap: 0.25rem; }
+  .site-nav a:not(.btn) { color: var(--color-heading); text-decoration: none; font-weight: 500; }
+  .site-nav a:not(.btn):hover, .site-nav a[aria-current='page']:not(.btn) { color: var(--color-primary); }
+  .site-nav__subtoggle {
+    display: grid; place-items: center; background: none; border: 0; padding: 0.25rem; cursor: pointer; color: var(--color-heading);
+    transition: transform 0.2s;
+  }
+  .has-sub.is-open .site-nav__subtoggle { transform: rotate(180deg); }
+  .site-nav__sub {
+    list-style: none; padding: var(--space-xs) 0; margin: 0;
+    position: absolute; top: 100%; left: -1rem; min-width: 15rem;
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-m);
+    box-shadow: var(--shadow-m);
+    opacity: 0; visibility: hidden; transform: translateY(0.5rem); transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+  .site-nav__sub a { display: block; padding: 0.55rem 1rem; }
+  .site-header__cta { white-space: nowrap; }
+
+  @media (min-width: 861px) {
+    /* Onzichtbare brug zodat het submenu niet sluit tussen link en menu */
+    .has-sub::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 0.75rem; }
+    .has-sub:hover .site-nav__sub, .has-sub:focus-within .site-nav__sub, .has-sub.is-open .site-nav__sub {
+      opacity: 1; visibility: visible; transform: translateY(0.5rem);
+    }
+  }
+
+  .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; color: var(--color-heading); }
   .site-header__burger, .site-header__burger::before, .site-header__burger::after {
     display: block; width: 24px; height: 2px; background: currentColor; position: relative; transition: transform 0.2s;
   }
@@ -77,13 +134,23 @@ const current = Astro.url.pathname;
     .site-nav {
       display: none;
       position: absolute; top: 100%; left: 0; right: 0;
-      flex-direction: column; align-items: stretch;
+      flex-direction: column; align-items: stretch; gap: var(--space-m);
       padding: var(--space-m) var(--gutter) var(--space-l);
-      background: var(--color-bg);
+      background: var(--color-surface);
       border-bottom: 1px solid var(--color-border);
       box-shadow: var(--shadow-m);
+      max-height: calc(100dvh - var(--header-height)); overflow-y: auto;
     }
     .site-nav.is-open { display: flex; }
-    .site-nav ul { flex-direction: column; gap: var(--space-s); }
+    .site-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+    .site-nav__list > li { flex-wrap: wrap; justify-content: space-between; border-bottom: 1px solid var(--color-border); }
+    .site-nav__list > li > a { padding-block: 0.8rem; flex: 1; }
+    .site-nav__subtoggle { padding: 0.8rem; }
+    .site-nav__sub {
+      position: static; flex-basis: 100%; display: none; opacity: 1; visibility: visible; transform: none;
+      border: 0; box-shadow: none; padding: 0 0 var(--space-xs) var(--space-s); min-width: 0;
+    }
+    .has-sub.is-open .site-nav__sub { display: block; }
+    .site-header__cta { align-self: stretch; }
   }
 </style>

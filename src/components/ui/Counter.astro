@@ -1,0 +1,47 @@
+---
+/**
+ * Getal dat optelt zodra het in beeld komt. In de HTML staat altijd het eindgetal,
+ * zodat het ook zonder JavaScript (en voor zoekmachines) klopt.
+ */
+interface Props {
+  to: number;
+  suffix?: string;
+  class?: string;
+}
+const { to, suffix = '', class: cls } = Astro.props;
+---
+
+<p class:list={['counter', cls]} data-counter={to}><span class="counter__n">{to}</span><span class="counter__suffix">{suffix}</span></p>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-counter]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          const el = entry.target as HTMLElement;
+          const n = el.querySelector<HTMLElement>('.counter__n');
+          const to = Number(el.dataset.counter);
+          if (!n || !to) return;
+          const start = performance.now();
+          const dur = 1200;
+          const step = (t: number) => {
+            const p = Math.min(1, (t - start) / dur);
+            n.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      },
+      { threshold: 0.6 },
+    );
+    els.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  .counter { font-size: var(--text-xxl); font-weight: 600; line-height: 1; color: var(--color-heading); font-variant-numeric: tabular-nums; margin-bottom: var(--space-xs); }
+</style>

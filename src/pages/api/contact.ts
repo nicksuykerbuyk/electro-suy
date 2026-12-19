@@ -53,6 +53,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const name = get('name').slice(0, 120);
   const email = get('email').slice(0, 200);
   const phone = get('phone').slice(0, 40);
+  const service = get('service').slice(0, 80);
   const message = get('message').slice(0, 5000);
   const subject = get('subject').slice(0, 150).replace(/[\r\n]/g, ' ') || 'Nieuwe aanvraag via de website';
   const page = get('page').slice(0, 200);
@@ -80,6 +81,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     ['Naam', name],
     ['E-mail', email],
     ...(phone ? ([['Telefoon', phone]] as [string, string][]) : []),
+    ...(service ? ([['Dienst', service]] as [string, string][]) : []),
     ['Pagina', page],
   ];
   const html = `

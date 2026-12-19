@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import ServiceGrid from '../components/sections/ServiceGrid.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import Photo from '../components/ui/Photo.astro';
+import Icon from '../components/ui/Icon.astro';
+import Counter from '../components/ui/Counter.astro';
+
+const punten = [
+  { title: 'Kwaliteit éérst', text: 'Ik lever geen half werk, maar zorg dat mijn werk altijd piekfijn in orde is.' },
+  {
+    title: 'Degelijke producten',
+    text: 'Ik werk enkel samen met deftige merken die hoogwaardige producten kunnen leveren, zoals onder andere Niko (Belgisch installatiemateriaal), TP-link en SLV (verlichting).',
+  },
+  { title: 'Jarenlange ervaring', text: 'Ik ben al héél wat tegengekomen in mijn carrière en gebruik deze ervaring bij elke job.' },
+];
+
+const stats = [
+  { to: 100, label: 'Tevreden klanten' },
+  { to: 50, label: 'Zekeringkasten vervangen' },
+  { to: 25, label: 'Nieuwbouwprojecten' },
+  { to: 30, label: 'Jaren ervaring :-)' },
+];
+---
+
+<BaseLayout
+  title="Over mij"
+  description="Danny Suykerbuyk is met Electro Suy al jarenlang een gevestigde waarde in Essen en omstreken voor nieuwbouw, verbouwing of een klus."
+>
+  <PageHero title="Over mij" photo="Electro-Suy-Verlichting-Elektriciteit-vakman-Essen-16.jpeg" photoAlt="Wandverlichting geplaatst door Electro Suy" />
+
+  <section class="section features">
+    <div class="container features__grid">
+      <div class="features__media">
+        <div class="features__card">
+          <span class="features__icon"><Icon name="plug" size="1.5rem" /></span>
+          <p class="features__card-title">Kwaliteit</p>
+          <p>Ik werk enkel voor het beste eindresultaat.</p>
+        </div>
+        <div class="features__photo features__photo--small">
+          <Photo name="Electro-Suy-Installatie-2-Essen-Horendonk-01.jpeg" alt="Installatie van Electro Suy in Essen-Horendonk" sizes="(max-width: 860px) 50vw, 260px" widths={[300, 500, 700]} />
+        </div>
+        <div class="features__photo features__photo--tall">
+          <Photo name="Electro-Suy-05.jpeg" alt="Danny Suykerbuyk van Electro Suy met een Electro Suy-mok" sizes="(max-width: 860px) 50vw, 320px" widths={[300, 500, 800]} />
+        </div>
+      </div>
+
+      <div class="features__text">
+        <h2>Vertrouw op Danny voor uw nieuwbouw, verbouwing of klus</h2>
+        <p>Danny Suykerbuyk is met Electro Suy al jarenlang een gevestigde waarde in Essen en omstreken.</p>
+        <div class="accordion">
+          {punten.map((p, i) => (
+            <details name="troeven" open={i === 0}>
+              <summary>
+                <h3>{p.title}</h3>
+                <span class="accordion__icon"><Icon name="arrow-down" size="1.25rem" /></span>
+              </summary>
+              <p>{p.text}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container stats__grid">
+      {stats.map((s) => (
+        <div class="stats__item">
+          <Counter to={s.to} suffix="+" />
+          <p>{s.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <ServiceGrid
+    title="Diensten"
+    intro="Ga je een verbouwing doen, of begin je aan een volledige nieuwbouw? Je kan bij mij terecht voor kleine en grote werken."
+  />
+
+  <ContactSection
+    title="Neem contact op!"
+    intro="Wil je graag weten wat jouw mogelijkheden zijn? Neem contact op om een afspraak te maken of voor een offerte op maat."
+    photo="Electro-Suy-Verlichting-Elektriciteit-vakman-Essen-3.jpeg"
+    photoAlt="Verlichting geplaatst door Electro Suy, vakman in Essen"
+  />
+</BaseLayout>
+
+<style>
+  .features__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-xxl); align-items: center; }
+  @media (max-width: 960px) { .features__grid { grid-template-columns: 1fr; gap: var(--space-xl); } }
+  .features__media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: var(--space-m); }
+  .features__card {
+    grid-column: 1; grid-row: 1; background: var(--color-surface); border-radius: var(--radius-m); box-shadow: var(--shadow-m);
+    padding: var(--space-m); display: grid; justify-items: center; text-align: center; gap: var(--space-xs);
+  }
+  .features__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-primary); color: #fff; }
+  .features__card-title { font-weight: 600; font-size: var(--text-l); color: var(--color-heading); }
+  .features__photo { border-radius: var(--radius-l); overflow: hidden; }
+  .features__photo :global(img), .features__photo :global(picture), .features__photo :global(.photo-placeholder) { width: 100%; height: 100%; object-fit: cover; }
+  .features__photo--small { grid-column: 1; grid-row: 2; aspect-ratio: 1; }
+  .features__photo--tall { grid-column: 2; grid-row: 1 / 3; }
+
+  .features__text { display: grid; gap: var(--space-m); }
+  .accordion { display: grid; gap: var(--space-s); margin-top: var(--space-xs); }
+  .accordion details { border: 1px solid var(--color-border); border-radius: var(--radius-m); background: var(--color-surface); transition: background-color 0.3s; }
+  .accordion details[open] { background: var(--color-primary-light); border-color: var(--color-primary-light); }
+  .accordion summary {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-s);
+    padding: var(--space-s) var(--space-m); cursor: pointer; list-style: none;
+  }
+  .accordion summary::-webkit-details-marker { display: none; }
+  .accordion h3 { font-size: var(--text-m); font-weight: 600; }
+  .accordion__icon { color: var(--color-primary); transition: transform 0.3s; flex-shrink: 0; }
+  .accordion details[open] .accordion__icon { transform: rotate(180deg); }
+  .accordion details p { padding: 0 var(--space-m) var(--space-m); }
+
+  .stats { background: var(--color-accent); padding-block: var(--space-xl); }
+  .stats__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-l); }
+  @media (max-width: 760px) { .stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stats__item p:not(.counter) { color: var(--color-heading); max-width: 14rem; overflow-wrap: normal; }
+</style>

@@ -36,9 +36,9 @@ export default defineConfig({
    */
   fonts: [
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
+      // Outfit (variabel), zoals op de vorige site; lokaal uit het npm-pakket @fontsource-variable/outfit.
       provider: fontProviders.local(),
-      name: 'Inter',
+      name: 'Outfit',
       cssVariable: '--font-brand-body',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
@@ -46,7 +46,7 @@ export default defineConfig({
           {
             weight: '100 900',
             style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
+            src: ['./node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2'],
           },
         ],
       },

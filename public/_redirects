@@ -1,5 +1,22 @@
-# Doorverwijzingen (301) van oude URL's naar nieuwe, vooral bij een overzet van WordPress.
-# Eén regel per URL: /oude-url /nieuwe-url 301
-# Voorbeelden:
-# /diensten/schilderwerken-binnen/ /schilderwerken/ 301
-# /contact-2/ /#contact 301
+# Doorverwijzingen (301) van oude WordPress-adressen van electrosuy.be.
+/electro-suy/ / 301
+/electro-suy / 301
+/testing-only/ / 301
+/testing-only / 301
+/legal/privacy-policy/ /privacy/ 301
+/legal/privacy-policy /privacy/ 301
+/legal/cookie-policy/ /privacy/#cookies 301
+/legal/cookie-policy /privacy/#cookies 301
+/legal/terms-and-conditions/ /privacy/ 301
+/legal/terms-and-conditions /privacy/ 301
+/legal/dmca-policy/ /privacy/ 301
+/legal/dmca-policy /privacy/ 301
+/feed/ / 301
+/feed / 301
+/comments/feed/ / 301
+/wp-login.php / 301
+/wp-admin / 301
+/legal/* /privacy/ 301
+/portfolio/* / 301
+/case-studies/* / 301
+/wp-admin/* / 301

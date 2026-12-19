@@ -1,0 +1,74 @@
+---
+/**
+ * Contactsectie zoals op de vorige site: titel en intro gecentreerd,
+ * links een foto met telefoon/e-mail/adres erover, rechts het formulier.
+ */
+import ContactForm from '../ContactForm.astro';
+import Photo from '../ui/Photo.astro';
+import { site } from '../../site.config';
+
+interface Props {
+  id?: string;
+  title: string;
+  intro: string;
+  photo: string;
+  photoAlt: string;
+  showEmail?: boolean;
+  showService?: boolean;
+}
+const { id = 'contact', title, intro, photo, photoAlt, showEmail = true, showService = true } = Astro.props;
+const { contact } = site;
+const tel = contact.phone.replace(/[^+\d]/g, '');
+---
+
+<section id={id} class="section contact">
+  <div class="container">
+    <div class="contact__head">
+      <h2>{title}</h2>
+      <p>{intro}</p>
+    </div>
+    <div class="contact__grid">
+      <div class="contact__visual">
+        <Photo name={photo} alt={photoAlt} class="contact__bg" sizes="(max-width: 860px) 100vw, 600px" widths={[400, 700, 1000]} />
+        <ul class="contact__details">
+          <li><a href={`tel:${tel}`}>{contact.phone}</a></li>
+          {showEmail && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+          <li class="contact__address"><span>{contact.address.street}, {contact.address.postalCode} {contact.address.city}</span></li>
+        </ul>
+      </div>
+      <div class="contact__form">
+        <ContactForm
+          subject="Contactformulier website"
+          showPhone={false}
+          services={showService ? ['Elektriciteit', 'Domotica', 'Wifi'] : []}
+          serviceRequired={showService}
+          submitLabel="Verzenden"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact__head { text-align: center; max-width: 40rem; margin: 0 auto var(--space-xl); display: grid; gap: var(--space-s); }
+  .contact__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m); align-items: stretch; }
+  @media (max-width: 860px) { .contact__grid { grid-template-columns: 1fr; } }
+  .contact__visual {
+    position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-xl);
+    display: flex; align-items: flex-end; padding: var(--space-m); min-height: 22rem; background: var(--color-primary-light);
+  }
+  .contact__visual :global(.contact__bg), .contact__visual :global(.contact__bg img) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; min-height: 0;
+  }
+  .contact__details { list-style: none; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-s); }
+  .contact__details li {
+    display: grid; place-items: center; text-align: center; padding: 0.7rem 1rem;
+    background: var(--color-surface); border-radius: var(--radius-m); color: var(--color-heading);
+  }
+  .contact__details a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+  .contact__details a:hover { color: var(--color-primary); }
+  .contact__details li:nth-child(3):last-child { grid-column: 1 / -1; }
+  @media (max-width: 480px) { .contact__details { grid-template-columns: 1fr; } }
+  .contact__form { background: var(--color-bg-cream); border-radius: var(--radius-xl); padding: var(--space-l); }
+  .contact__form :global(.contact-form button) { justify-self: stretch; }
+</style>

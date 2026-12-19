@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import ServiceGrid from '../../components/sections/ServiceGrid.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import Photo from '../../components/ui/Photo.astro';
+
+export async function getStaticPaths() {
+  const diensten = await getCollection('diensten');
+  return diensten.map((d) => ({ params: { slug: d.id }, props: { dienst: d } }));
+}
+
+const { dienst } = Astro.props;
+const { Content } = await render(dienst);
+const d = dienst.data;
+---
+
+<BaseLayout title={d.seoTitle ?? d.title} description={d.summary}>
+  <PageHero title={d.title} photo={d.foto} photoAlt={d.fotoAlt} crumbs={[{ label: 'Diensten', href: '/diensten/' }]} />
+
+  <section class="section">
+    <div class="container service">
+      <div class="prose service__text">
+        <Content />
+      </div>
+      <aside class="service__form" aria-labelledby="bericht-sturen">
+        <div class="service__form-head">
+          <h2 id="bericht-sturen">Bericht sturen</h2>
+          <p>Heb je vragen, of wil je dat ik eens langskom? Stuur me gerust een berichtje.</p>
+        </div>
+        <ContactForm
+          subject={`Vraag over ${d.title}`}
+          showPhone={false}
+          services={['Elektriciteit', 'Domotica', 'Wifi']}
+          serviceSelected={d.formulier}
+          submitLabel="Verzenden"
+        />
+      </aside>
+    </div>
+  </section>
+
+  {d.voorNa && (
+    <section class="section before-after">
+      <div class="container">
+        <div class="before-after__head">
+          <h2>{d.voorNa.titel}</h2>
+          <p>{d.voorNa.tekst}</p>
+        </div>
+        <div class="before-after__grid">
+          <figure>
+            <figcaption>Voor</figcaption>
+            <div class="before-after__photo"><Photo name={d.voorNa.voor} alt={d.voorNa.voorAlt} sizes="(max-width: 760px) 100vw, 600px" widths={[400, 700, 1100]} /></div>
+          </figure>
+          <figure>
+            <figcaption>Na</figcaption>
+            <div class="before-after__photo"><Photo name={d.voorNa.na} alt={d.voorNa.naAlt} sizes="(max-width: 760px) 100vw, 600px" widths={[400, 700, 1100]} /></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <ServiceGrid
+    title="Meer diensten"
+    intro="Ga je een verbouwing doen, of begin je aan een volledige nieuwbouw? Je kan bij mij terecht voor kleine en grote klussen."
+  />
+</BaseLayout>
+
+<style>
+  .service { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--space-xxl); align-items: start; }
+  @media (max-width: 900px) { .service { grid-template-columns: 1fr; gap: var(--space-xl); } }
+  .service__text :global(ul) { list-style: none; padding-left: 0; }
+  .service__text :global(li) { position: relative; padding-left: 1.1em; }
+  .service__text :global(li)::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.4em; height: 0.4em; border-radius: 50%; background: var(--color-primary); }
+  .service__form { background: var(--color-accent-light); border-radius: var(--radius-l); padding: var(--space-l); display: grid; gap: var(--space-m); position: sticky; top: calc(var(--header-height) + var(--space-m)); }
+  @media (max-width: 900px) { .service__form { position: static; } }
+  .service__form-head { display: grid; gap: var(--space-xs); }
+  .service__form h2 { font-size: var(--text-xl); }
+  .service__form :global(.contact-form button) { justify-self: stretch; }
+
+  .before-after { padding-top: 0; }
+  .before-after__head { text-align: center; max-width: 46rem; margin: 0 auto var(--space-xl); display: grid; gap: var(--space-s); }
+  .before-after__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m); }
+  @media (max-width: 600px) { .before-after__grid { grid-template-columns: 1fr; } }
+  .before-after figure { display: grid; gap: var(--space-s); }
+  .before-after figcaption { text-align: center; font-size: var(--text-xl); font-weight: 600; color: var(--color-heading); }
+  .before-after__photo { border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 4 / 3; }
+  .before-after__photo :global(img), .before-after__photo :global(picture), .before-after__photo :global(.photo-placeholder) { width: 100%; height: 100%; object-fit: cover; }
+</style>
