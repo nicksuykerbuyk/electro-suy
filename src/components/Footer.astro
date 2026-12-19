@@ -1,9 +1,7 @@
 ---
-import { existsSync } from 'node:fs';
 import { site } from '../site.config';
 
 const year = new Date().getFullYear();
-const hasLogo = existsSync('public/logo.svg');
 
 const columns = [
   {
@@ -37,7 +35,7 @@ const columns = [
   <div class="container site-footer__grid">
     <div class="site-footer__about">
       <a href="/" class="site-footer__logo" aria-label={`${site.name} – naar de homepage`}>
-        {hasLogo ? <img src="/logo.svg" alt="" width="120" height="61" loading="lazy" /> : <span>{site.name}</span>}
+        <img src="/logo.svg" alt="" width="120" height="61" loading="lazy" />
       </a>
       <p>Electro Suy is uw vakman in Essen voor elektriciteit, domotica en Wifi. Neem contact op met Danny voor een offerte op maat.</p>
     </div>
