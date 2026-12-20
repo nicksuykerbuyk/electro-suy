@@ -5,6 +5,7 @@ summary: "Veilige, betrouwbare en net afgewerkte elektriciteitswerken in Essen e
 foto: "Vervangen-zekerinkast-te-Essen-Horendonk-8-2.jpeg"
 fotoAlt: "Nieuwe zekeringkast geplaatst door Electro Suy in Essen-Horendonk"
 formulier: "Elektriciteit"
+icoon: "zap"
 order: 1
 voorNa:
   titel: "Vervang op tijd je oude zekeringkast!"

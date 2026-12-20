@@ -5,6 +5,7 @@
  */
 import ContactForm from '../ContactForm.astro';
 import Photo from '../ui/Photo.astro';
+import Icon from '../ui/Icon.astro';
 import { site } from '../../site.config';
 
 interface Props {
@@ -31,9 +32,9 @@ const tel = contact.phone.replace(/[^+\d]/g, '');
       <div class="contact__visual">
         <Photo name={photo} alt={photoAlt} class="contact__bg" sizes="(max-width: 860px) 100vw, 600px" widths={[400, 700, 1000]} />
         <ul class="contact__details">
-          <li><a href={`tel:${tel}`}>{contact.phone}</a></li>
-          {showEmail && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
-          <li class="contact__address"><span>{contact.address.street}, {contact.address.postalCode} {contact.address.city}</span></li>
+          <li><a href={`tel:${tel}`}><Icon name="phone" size="1.1em" />{contact.phone}</a></li>
+          {showEmail && <li><a href={`mailto:${contact.email}`}><Icon name="mail" size="1.1em" />{contact.email}</a></li>}
+          <li class="contact__address"><span><Icon name="pin" size="1.1em" />{contact.address.street}, {contact.address.postalCode} {contact.address.city}</span></li>
         </ul>
       </div>
       <div class="contact__form">
@@ -50,7 +51,7 @@ const tel = contact.phone.replace(/[^+\d]/g, '');
 </section>
 
 <style>
-  .contact__head { text-align: center; max-width: 40rem; margin: 0 auto var(--space-xl); display: grid; gap: var(--space-s); }
+  .contact__head { text-align: center; max-width: 52rem; margin: 0 auto var(--space-xl); display: grid; gap: var(--space-s); }
   .contact__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m); align-items: stretch; }
   @media (max-width: 860px) { .contact__grid { grid-template-columns: 1fr; } }
   .contact__visual {
@@ -65,6 +66,8 @@ const tel = contact.phone.replace(/[^+\d]/g, '');
     display: grid; place-items: center; text-align: center; padding: 0.7rem 1rem;
     background: var(--color-surface); border-radius: var(--radius-m); color: var(--color-heading);
   }
+  .contact__details a, .contact__details span { display: inline-flex; align-items: center; gap: 0.5em; }
+  .contact__details :global(svg) { flex: none; color: var(--color-primary); }
   .contact__details a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
   .contact__details a:hover { color: var(--color-primary); }
   .contact__details li:nth-child(3):last-child { grid-column: 1 / -1; }

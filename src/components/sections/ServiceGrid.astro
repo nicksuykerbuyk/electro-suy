@@ -21,7 +21,7 @@ const diensten = (await getCollection('diensten')).sort((a, b) => a.data.order -
     <ul class="services__grid">
       {diensten.map((d) => (
         <li class="service-card">
-          <span class="service-card__icon"><Icon name="house" size="1.5rem" /></span>
+          <span class="service-card__icon"><Icon name={d.data.icoon} size="1.6rem" /></span>
           <h3><a href={`/diensten/${d.id}/`} class="service-card__link">{d.data.title}</a></h3>
           <p>{d.data.kaart}</p>
           <span class="service-card__more" aria-hidden="true">
@@ -48,9 +48,11 @@ const diensten = (await getCollection('diensten')).sort((a, b) => a.data.order -
   }
   .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-l); }
   .service-card__icon {
-    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-s);
+    display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: var(--radius-m);
     background: var(--color-primary-light); color: var(--color-primary); margin-bottom: var(--space-xs);
+    transition: background 0.3s, color 0.3s;
   }
+  .service-card:hover .service-card__icon { background: var(--color-primary); color: var(--color-primary-contrast); }
   .service-card h3 { font-size: var(--text-l); }
   .service-card__link { color: var(--color-heading); text-decoration: none; }
   /* Hele kaart klikbaar */

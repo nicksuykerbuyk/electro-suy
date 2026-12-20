@@ -2,6 +2,8 @@
 /**
  * Contactformulier: Turnstile tegen spam, verzending via /api/contact (Brevo).
  * Werkt ook zonder JavaScript (gewone POST, daarna doorverwijzing naar /bedankt).
+ * Veldnamen staan als placeholder in het veld (zoals op de vorige site); het label blijft
+ * er voor schermlezers (sr-only), zodat het formulier toegankelijk blijft.
  */
 import { site } from '../site.config';
 
@@ -39,25 +41,25 @@ const {
 
   <div class="contact-form__row">
     <label>
-      <span>Naam *</span>
-      <input type="text" name="name" required autocomplete="name" maxlength="120" />
+      <span class="sr-only">Naam</span>
+      <input type="text" name="name" required autocomplete="name" maxlength="120" placeholder="Je naam" />
     </label>
     <label>
-      <span>E-mailadres *</span>
-      <input type="email" name="email" required autocomplete="email" maxlength="200" />
+      <span class="sr-only">E-mailadres</span>
+      <input type="email" name="email" required autocomplete="email" maxlength="200" placeholder="Je e-mailadres" />
     </label>
   </div>
 
   {showPhone && (
     <label>
-      <span>Telefoonnummer</span>
-      <input type="tel" name="phone" autocomplete="tel" maxlength="40" />
+      <span class="sr-only">Telefoonnummer</span>
+      <input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="Je telefoonnummer" />
     </label>
   )}
 
   {services.length > 0 && (
     <label>
-      <span>Dienst{serviceRequired && ' *'}</span>
+      <span class="sr-only">Dienst</span>
       <select name="service" required={serviceRequired}>
         <option value="" selected={!serviceSelected}>Kies een dienst</option>
         {services.map((s) => <option selected={s === serviceSelected}>{s}</option>)}
@@ -66,13 +68,13 @@ const {
   )}
 
   <label>
-    <span>Bericht *</span>
-    <textarea name="message" rows="6" required maxlength="5000"></textarea>
+    <span class="sr-only">Bericht</span>
+    <textarea name="message" rows="6" required maxlength="5000" placeholder="Je bericht"></textarea>
   </label>
 
   <label class="contact-form__check">
     <input type="checkbox" name="privacy" value="ja" required />
-    <span>Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacy" target="_blank">privacyverklaring</a>. *</span>
+    <span>Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacy" target="_blank">privacyverklaring</a>.</span>
   </label>
 
   <div class="cf-turnstile" data-sitekey={site.form.turnstileSiteKey} data-language="nl"></div>
@@ -141,6 +143,9 @@ const {
     background: var(--color-surface);
     font-weight: 400;
   }
+  .contact-form ::placeholder { color: var(--color-text-muted); opacity: 1; }
+  .contact-form select:has(option[value='']:checked) { color: var(--color-text-muted); }
+  .contact-form select option { color: var(--color-text); }
   .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { outline: 2px solid var(--color-primary); outline-offset: 0; border-color: transparent; }
   .contact-form__check { grid-template-columns: auto 1fr; align-items: start; font-weight: 400 !important; font-size: var(--text-s); }
   .contact-form__check input { margin-top: 0.3em; width: 1.1em; height: 1.1em; accent-color: var(--color-primary); }

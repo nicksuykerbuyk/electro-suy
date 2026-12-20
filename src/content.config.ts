@@ -24,6 +24,8 @@ const diensten = defineCollection({
     fotoAlt: z.string(),
     /** Benaming in de keuzelijst van het formulier */
     formulier: z.string(),
+    /** Icoon op de dienstkaart (naam uit src/components/ui/Icon.astro) */
+    icoon: z.enum(['zap', 'house-cog', 'wifi']).default('zap'),
     order: z.number().default(0),
     seoTitle: z.string().optional(),
     /** Optionele voor-en-na-sectie */

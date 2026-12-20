@@ -5,6 +5,7 @@ summary: "Overal in huis een stabiele en snelle internetverbinding, van kelder t
 foto: "Electro-Suy-03.jpeg"
 fotoAlt: "Netwerkinstallatie door Electro Suy"
 formulier: "Wifi"
+icoon: "wifi"
 order: 3
 ---
 

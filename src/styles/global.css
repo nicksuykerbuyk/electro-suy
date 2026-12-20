@@ -32,7 +32,8 @@ h1, h2, h3, h4 {
   font-family: var(--font-heading);
   font-weight: var(--font-weight-heading);
   line-height: var(--line-height-heading);
-  text-wrap: balance;
+  /* pretty i.p.v. balance: titels gebruiken de volle breedte (zoals de vorige site), enkel geen weeswoord */
+  text-wrap: pretty;
   color: var(--color-heading);
 }
 h1 { font-size: var(--text-hero); }

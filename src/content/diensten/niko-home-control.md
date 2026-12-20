@@ -5,6 +5,7 @@ summary: "Domotica met Niko Home Control, het Belgische systeem voor een comfort
 foto: "Electro-Suy-Installatie-2-Essen-Horendonk-06.jpeg"
 fotoAlt: "Installatie van Electro Suy in Essen-Horendonk"
 formulier: "Domotica"
+icoon: "house-cog"
 order: 2
 ---
 
